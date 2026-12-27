@@ -1,4 +1,4 @@
-# NoticeSaathi
+# NoticeNova
 
 **Every notice, made simple. / हर नोटिस, आसान भाषा में।**
 
