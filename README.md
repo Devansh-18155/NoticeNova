@@ -2,94 +2,48 @@
 
 **Every notice, made simple. / हर नोटिस, आसान भाषा में।**
 
-NoticeSaathi helps small shop owners in India understand GST notices, shop licence letters and electricity bills. Upload a photo or PDF to get a plain explanation in Hindi or English, with action steps, dates, amounts and the source lines behind them.
+Got a GST notice, shop licence letter or electricity bill you don't understand? NoticeSaathi explains it in simple Hindi or English and tells you what to do next.
 
-> NoticeSaathi is for information only. It is not legal or tax advice. Always check the original document.
+## How to use it
 
-**Live demo:** _add your Vercel link_
-**Demo video:** _add link_
+1. **Take a clear photo** of your notice in good light, or choose a PDF. You can upload up to 3 pages and 5 MB.
+2. **Hide private numbers** such as Aadhaar, PAN, GSTIN and bank account numbers before you take the photo.
+3. **Upload the file**, tick the consent box and ask for an explanation.
+4. **Choose Hindi or English.**
+5. **Read the action steps** and compare the dates and amounts with your original notice.
+6. **Save it.** Download the summary as a PDF. If there is an upcoming deadline, confirm the date and add it to your calendar.
 
-<!-- Add a screenshot: ![NoticeSaathi](docs/screenshot.png) -->
+Just want to try it first? Use a sample notice.
 
-## Features
+## What the labels mean
 
-- Upload JPG, PNG or PDF (up to 5 MB and 3 pages)
-- OCR in the browser for English and Hindi
-- AI explanation and action checklist
-- Dates and amounts checked against the extracted text
-- Deadlines calculated in code, with a warning when they have passed
-- PDF summary marked Verified or Unverified
-- Calendar reminder (`.ics`) for a confirmed future deadline
-- Sample mode with fake notices
+| Label | What it means | What you should do |
+|---|---|---|
+| Verified / Matched | The detail was also found in the text read from your document | Still give it a quick look |
+| Please check / Unverified | The app could not confirm it | Compare it with the original |
+| Confirm deadline | The app worked out the last date, or needs you to check it | Confirm when the notice was received |
+| Deadline passed | The date is already over | Check the official portal or office to see if it is still pending |
+| Not found | The app did not find this detail | Look for it in the original |
 
-## How it works
+## Your privacy
 
-```text
-Upload → OCR (browser) ─────────────┐
-   └──→ /api/explain → Gemini → Zod ┴→ Verify → Deadline → Results
-```
+- When you agree, **your full photo or file is sent to Google's Gemini AI** to explain it. Numbers visible in it are sent too.
+- Hiding numbers on the screen does not remove them from your photo. Cover them **before** uploading.
+- Downloaded PDFs stay on your device. Be careful who you share them with.
 
-The AI reads the image and OCR reads it separately. The app then compares the two. A match lowers the risk of error but does not guarantee the result is right.
+## Please remember
 
-## Tech stack
+- NoticeSaathi can make mistakes, especially with blurry, tilted or handwritten pages.
+- It does **not** file returns, pay bills or reply to notices for you.
+- It is **not legal or tax advice**. For important notices, talk to your accountant or the issuing office.
 
-Next.js (App Router), TypeScript, Tailwind CSS, Tesseract.js, PDF.js, Google Gemini, Zod and Vitest.
+## Questions
 
-## Run locally
+**The app read something wrong. What should I do?**
+Take a sharper photo in better light and try again. Always trust your original notice over the app.
 
-```bash
-git clone <your-repo-url>
-cd <repo-folder>/web
-npm install
-cp .env.example .env.local   # Windows: copy .env.example .env.local
-npm run dev
-```
+**Why is there no calendar button?**
+The deadline may have passed, be unknown, or still need your confirmation.
 
-Add these to `.env.local`:
-
-```text
-GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-3.5-flash-lite
-```
-
-Open http://localhost:3000.
-
-```bash
-npm test
-npm run build
-```
-
-## Deploy on Vercel
-
-1. Import the repository.
-2. Set **Root Directory** to `web`.
-3. Add `GEMINI_API_KEY` and `GEMINI_MODEL` as environment variables.
-4. Deploy.
-
-## Privacy
-
-- **The original, unmasked image or file is sent to Google Gemini** after you give consent.
-- Aadhaar, PAN, GSTIN and account numbers are masked in displayed text only. Masking relies on pattern matching and may miss some.
-- Hide sensitive details before uploading. Use fake or anonymised notices for testing.
-
-## Known limitations
-
-- OCR can misread blurry, tilted or handwritten documents.
-- A calculated deadline assumes counting starts on the notice date. The legal start date may differ.
-- The AI can make mistakes even when dates match.
-- In-memory request limits are not a reliable cost cap on serverless hosting.
-
-## Test results
-
-| Notices tested | Correct | Wrong | Unclear |
-|---|---|---|---|
-| _not yet measured_ | - | - | - |
-
-## Project structure
-
-- `web/`: the current Next.js app
-- Root `app.py` and `src/`: the earlier Streamlit prototype
-
-## Author
-
-_Your name, GitHub and contact_
+**Need help?**
+Contact: _add your email or WhatsApp number_
