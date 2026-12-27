@@ -1,0 +1,4 @@
+filename,expected_document_type,expected_deadline,expected_amount,notes
+sample_gst_notice.pdf,GST Notice,15-01-2027,2450,Explicit due date and late fee amount
+sample_electricity_bill.pdf,Electricity Bill,22-01-2027,3120,Explicit due date and total bill amount
+sample_shop_licence.pdf,Shop Licence Letter,17-01-2027,750,Notice date 02-01-2027 plus 15 days response window

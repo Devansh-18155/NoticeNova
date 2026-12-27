@@ -1,0 +1,5 @@
+tesseract-ocr
+tesseract-ocr-hin
+poppler-utils
+fonts-lohit-deva
+fonts-dejavu-core

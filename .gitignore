@@ -1,0 +1,31 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Next.js dependencies and build outputs
+node_modules/
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+*.tsbuildinfo
+
+# Secrets and local environment variables (never commit API keys)
+.env
+.env*
+!.env.example
+!web/.env.example
+.streamlit/secrets.toml
+
+# Cached OCR traineddata files
+*.traineddata
+
+# OS files and local feedback SQLite store
+.DS_Store
+Thumbs.db
+*.db
+.noticesaathi_feedback.db
