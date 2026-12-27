@@ -8,11 +8,21 @@ import {
 } from "@/lib/llm";
 
 describe("llm helpers & mocked Gemini call", () => {
-  it("rejects missing or placeholder GEMINI_API_KEY", () => {
+  it("rejects missing or placeholder GEMINI_API_KEY and strips accidental quotes or prefixes", () => {
     expect(() => getAiConfig({})).toThrow(LLMError);
     expect(() =>
       getAiConfig({ GEMINI_API_KEY: "your_gemini_api_key_here" })
     ).toThrow(LLMError);
+
+    expect(
+      getAiConfig({
+        GEMINI_API_KEY: '"GEMINI_API_KEY=test-abc-123"',
+        GEMINI_MODEL: " 'gemini-3.5-flash-lite' ",
+      })
+    ).toEqual({
+      apiKey: "test-abc-123",
+      model: "gemini-3.5-flash-lite",
+    });
   });
 
   it("classifies 401, 404, 429, and timeout errors cleanly", () => {

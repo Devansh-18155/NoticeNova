@@ -41,15 +41,28 @@ export interface GeminiAiConfig {
   model: string;
 }
 
+function cleanEnvValue(raw: string | undefined, keyPrefix: string): string {
+  let val = (raw ?? "").trim().replace(/^['"]+|['"]+$/g, "").trim();
+  if (val.startsWith(`${keyPrefix}=`)) {
+    val = val
+      .slice(keyPrefix.length + 1)
+      .trim()
+      .replace(/^['"]+|['"]+$/g, "")
+      .trim();
+  }
+  return val;
+}
+
 export function getAiConfig(
   env: Record<string, string | undefined> = process.env
 ): GeminiAiConfig {
-  const apiKey = (env.GEMINI_API_KEY ?? "").trim();
-  const model = (env.GEMINI_MODEL ?? "").trim() || DEFAULT_GEMINI_MODEL;
+  const apiKey = cleanEnvValue(env.GEMINI_API_KEY, "GEMINI_API_KEY");
+  const model =
+    cleanEnvValue(env.GEMINI_MODEL, "GEMINI_MODEL") || DEFAULT_GEMINI_MODEL;
   if (!apiKey || apiKey === "your_gemini_api_key_here") {
     throw new LLMError(
       "missing_key",
-      "GEMINI_API_KEY is not configured. Add it to web/.env.local before analyzing a document.",
+      "GEMINI_API_KEY is not configured. Add it to Vercel Environment Variables (or web/.env.local) and redeploy.",
       500
     );
   }
@@ -181,9 +194,18 @@ export function classifyApiError(error: unknown): LLMError {
     lower.includes("permission_denied") ||
     lower.includes("api key not valid")
   ) {
+    const reasonTag = lower.includes("api_key_http_referrer_blocked")
+      ? "API_KEY_HTTP_REFERRER_BLOCKED"
+      : lower.includes("api_key_invalid") || lower.includes("api key not valid")
+        ? "API_KEY_INVALID"
+        : lower.includes("permission_denied")
+          ? "PERMISSION_DENIED"
+          : lower.includes("403")
+            ? "HTTP_403"
+            : "HTTP_401";
     return new LLMError(
       "auth_error",
-      "GEMINI_API_KEY was rejected or lacks permission. Please check web/.env.local.",
+      `GEMINI_API_KEY was rejected or lacks permission (${reasonTag}). Check Vercel Environment Variables (Value only, no quotes, and redeploy) or web/.env.local.`,
       401
     );
   }
@@ -195,7 +217,7 @@ export function classifyApiError(error: unknown): LLMError {
   ) {
     return new LLMError(
       "model_not_found",
-      "Configured Gemini model was not found or is unavailable. Check GEMINI_MODEL in web/.env.local (e.g. gemini-3.5-flash-lite).",
+      "Configured Gemini model was not found or is unavailable. Check GEMINI_MODEL in Vercel Environment Variables or web/.env.local (e.g. gemini-3.5-flash-lite).",
       404
     );
   }
